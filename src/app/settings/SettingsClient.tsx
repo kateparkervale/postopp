@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { ctDayKey } from '@/lib/ct';
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/db/database";
 import { SYMPTOM_CATALOG, DEFAULT_ACTIVE_IDS, CUSTOM_COLORS, CUSTOM_ICONS, findSymptom } from "@/db/symptoms";
@@ -392,7 +393,7 @@ export default function SettingsClient() {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = `postopp-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.download = `postopp-backup-${ctDayKey()}.json`;
                 a.click();
                 URL.revokeObjectURL(url);
               } catch {

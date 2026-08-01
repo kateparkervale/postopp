@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { ctDayKey } from '@/lib/ct';
 import autoTable from "jspdf-autotable";
 import { db } from "@/db/database";
 import { getSymptomById } from "@/db/symptoms";
@@ -212,5 +213,5 @@ function formatTime(d: Date): string {
 }
 
 function formatDateFile(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  return ctDayKey(d);
 }
