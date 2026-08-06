@@ -49,3 +49,7 @@ next-env.d.ts
 # Security hardening (auto-added 2026-03-25)
 credentials.json
 serviceAccountKey.json
+
+# Database files
+*.db
+*.sqlite
