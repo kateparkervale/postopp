@@ -9,6 +9,7 @@ import { requestNotificationPermission } from "@/lib/notifications";
 import { clearAllLogs, exportLogsToJSON, importLogsFromJSON } from "@/db/queries";
 import { hashPin } from "@/lib/crypto";
 import Link from "next/link";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export default function SettingsClient() {
   const settings = useLiveQuery(() => db.settings.get(1));
@@ -326,9 +327,8 @@ export default function SettingsClient() {
         {showPinSetup && (
           <div className="p-4 rounded-lg bg-white/5 mb-3">
             <label htmlFor="pin-input" className="text-sm text-gray-400 mb-2 block">Enter a 4-digit PIN:</label>
-            <input
+            <PasswordInput
               id="pin-input"
-              type="password"
               inputMode="numeric"
               maxLength={4}
               value={newPin}
